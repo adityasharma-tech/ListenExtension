@@ -1,4 +1,10 @@
 {
   "name": "ListenExtension",
-  "packageManager": "yarn@4.9.1"
+  "packageManager": "yarn@4.9.1",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^38.2.1"
+  }
 }
