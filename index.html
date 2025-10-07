@@ -28,16 +28,14 @@
       const pairBtn = document.getElementById("pairBtn");
       const ipInput = document.getElementById("ipInput");
 
-      // --- Debounce loadURL to avoid multiple calls ---
       let lastLoad = 0;
       function safeLoadURL(url) {
         const now = Date.now();
-        if (now - lastLoad < 1000) return; // ignore repeated loads
+        if (now - lastLoad < 1000) return;
         lastLoad = now;
         webview.loadURL(url);
       }
 
-      // --- Button sends UDP message ---
       pairBtn.addEventListener("click", () => {
         const ip = ipInput.value.trim();
         if (!ip) {
@@ -48,12 +46,10 @@
         console.log("Sent pair command to", ip);
       });
 
-      // --- Handle UDP Commands from main ---
       ipcRenderer.on("udp-command", async (event, data) => {
         console.log("Received UDP Command:", data);
 
         if (data.command === "play") {
-          // Toggle YouTube video play/pause
           try {
             await webview.executeJavaScript(`
               try {
@@ -86,13 +82,12 @@
         }
       });
 
-      // --- WebView Load Logging (attach once) ---
       webview.addEventListener(
         "did-finish-load",
         () => {
           console.log("✅ WebView loaded:", webview.getURL());
         },
-        { once: false } // set to true if you want to log only the first load
+        { once: false }
       );
     </script>
   </body>

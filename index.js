@@ -3,7 +3,6 @@ import dgram from "dgram";
 
 let win;
 
-// --- UDP Server ---
 const server = dgram.createSocket("udp4");
 
 function createUDPServer() {
@@ -28,7 +27,6 @@ function createUDPServer() {
   server.bind(5476, "0.0.0.0");
 }
 
-// --- UDP Send from Renderer ---
 ipcMain.on("send-udp", (event, message) => {
   const targetIP = message.data || "127.0.0.1";
   const data = Buffer.from(JSON.stringify(message));
@@ -39,7 +37,6 @@ ipcMain.on("send-udp", (event, message) => {
   });
 });
 
-// --- UDP Command Handlers ---
 function toggleAudioPlay() {
   if (win) win.webContents.send("udp-command", { command: "play" });
 }
@@ -52,7 +49,6 @@ function backToStart() {
   if (win) win.webContents.send("udp-command", { command: "back_to_start" });
 }
 
-// --- Create Window ---
 function createWindow() {
   win = new BrowserWindow({
     width: 800,
